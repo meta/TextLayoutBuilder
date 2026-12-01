@@ -28,7 +28,6 @@ import android.text.SpannableStringBuilder
 import android.text.TextPaint
 import android.text.TextUtils.TruncateAt
 import android.text.style.ClickableSpan
-import android.util.Log
 import androidx.annotation.ColorInt
 import androidx.annotation.IntDef
 import androidx.annotation.Px
@@ -37,6 +36,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.collection.LruCache
 import androidx.core.text.TextDirectionHeuristicCompat
 import androidx.core.text.TextDirectionHeuristicsCompat
+import com.facebook.debug.log.BLog
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.min
@@ -528,7 +528,7 @@ class TextLayoutBuilder {
         // cannot fix. Suppress the NPE so the layout falls back to the previously set
         // typeface; this matches the existing workaround pattern in the same file for
         // BoringLayout.make and isBoringLayout NPEs from OEM font hooks.
-        Log.e(
+        BLog.e(
             "TextLayoutBuilder",
             "Hit OEM font NPE in Paint.setTypeface, keeping previous typeface",
             e,
@@ -998,7 +998,7 @@ class TextLayoutBuilder {
         // font matching system during BoringLayout creation.
         // Fall back to StaticLayout, consistent with the existing workaround in
         // isBoringLayout getter for similar Samsung OEM NPE bugs.
-        Log.e(
+        BLog.e(
             "TextLayoutBuilder",
             "Hit OEM font NPE in BoringLayout.make, falling back to StaticLayout",
             e,
@@ -1055,7 +1055,7 @@ class TextLayoutBuilder {
           // Workaround for https://code.google.com/p/android/issues/detail?id=35412
           if (mParams.text !is String) {
             // remove all Spannables and re-try
-            Log.e("TextLayoutBuilder", "Hit bug #35412, retrying with Spannables removed", e)
+            BLog.e("TextLayoutBuilder", "Hit bug #35412, retrying with Spannables removed", e)
             mParams.text = mParams.text.toString()
             continue
           } else {
