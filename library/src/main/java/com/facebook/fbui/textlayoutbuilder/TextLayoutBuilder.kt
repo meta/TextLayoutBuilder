@@ -506,7 +506,7 @@ class TextLayoutBuilder {
   fun setTextStyle(style: Int): TextLayoutBuilder = setTypeface(Typeface.defaultFromStyle(style))
 
   val typeface: Typeface
-    get() = mParams.paint.typeface
+    get() = mParams.paint.typeface ?: Typeface.DEFAULT
 
   /**
    * Sets the typeface used by this TextLayoutBuilder.
