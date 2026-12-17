@@ -252,7 +252,7 @@ class TextLayoutBuilder {
       // We cannot use getSpans here because it omits null spans, even though they exist
       // So instead we just execute the bug repro and catch the NPE
       try {
-        text.hashCode()
+        @Suppress("UNUSED_VARIABLE") val ignoredHash = text.hashCode()
       } catch (e: NullPointerException) {
         throw IllegalArgumentException(
             "The given text contains a null span. Due to an Android framework bug, this will cause an exception later down the line.",
