@@ -27,6 +27,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
 
 @RequiresApi(35)
 @Config(sdk = [35])
@@ -63,6 +64,25 @@ class StaticLayoutBoundsForWidthTest {
 
     assertThat(layout.useBoundsForWidth).isFalse()
     assertThat(layout.shiftDrawingOffsetForStartOverhang).isFalse()
+  }
+
+  @Test
+  @Config(qualifiers = "ar-rEG")
+  @GraphicsMode(GraphicsMode.Mode.NATIVE)
+  fun `Arabic counts fit on one line at their measured width after builder reuse`() {
+    TextLayoutBuilderConfiguration.resetStaticLayoutBoundsForWidth = true
+    for (count in listOf("٨٨", "٦٩٧")) {
+      // Repeat at the size that exposed wrapping on the second layout.
+      repeat(2) {
+        dirtyBuilderPool()
+
+        val layout = checkNotNull(
+            TextLayoutBuilder().setText(count).setTextSize(26).setShouldCacheLayout(false).build(),
+        )
+
+        assertThat(layout.lineCount).describedAs(count).isEqualTo(1)
+      }
+    }
   }
 
   @Test
