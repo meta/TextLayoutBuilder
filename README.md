@@ -39,7 +39,7 @@ or, if using Maven:
 
 2. Call `build()` on the builder to get a `Layout`:
   ```java
-  Layout layout = builder.build();
+  Layout layout = builder.build(); // null if no text was set
   ```
 
 3. Use the `Layout` in your code:
@@ -53,14 +53,17 @@ or, if using Maven:
 
       public void setLayout(Layout layout) {
           this.layout = layout;
+          invalidate();
       }
 
       @Override
       protected void onDraw(Canvas canvas) {
           super.onDraw(canvas);
 
-          // Draw the layout.
-          layout.draw(canvas);
+          // Draw the layout, once one has been set.
+          if (layout != null) {
+              layout.draw(canvas);
+          }
       }
   }
   ```
